@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - AUTO WING</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #0d1b2a;
+            --light: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.7));
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(230, 57, 70, 0.5);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .services-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 80px;
+        }
+
+        .services-hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .services-hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(230, 57, 70, 0.7);
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        /* Services Section */
+        .services-page {
+            padding: 5rem 2rem;
+            background-color: var(--dark);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #a8dadc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: var(--accent);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-icon {
+            background-color: var(--primary);
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+            margin: -40px auto 1rem;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-content {
+            padding: 0 1.5rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .service-content p {
+            color: #a8dadc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            color: #a8dadc;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-features li i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .service-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .service-btn {
+            padding: 8px 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .service-btn:hover {
+            background-color: #c1121f;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 5rem 2rem;
+            background-color: var(--secondary);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 0 auto 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .step-content p {
+            color: #a8dadc;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #a8dadc;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button.secondary:hover {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: #a8dadc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: #a8dadc;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                gap: 1rem;
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 1rem;
+                top: 1rem;
+            }
+
+            .services-hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>AUTO <span>WING</span></h1>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Services Hero Section -->
+    <section class="services-hero">
+        <div class="services-hero-content">
+            <h2>OUR PREMIUM SERVICES</h2>
+            <p>Experience the ultimate in vehicle care with our comprehensive range of detailing and protection services</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-page">
+        <div class="section-title">
+            <h2>DETAILED SERVICES</h2>
+            <p>We offer a wide range of professional vehicle detailing services to keep your car in pristine condition</p>
+        </div>
+
+        <div class="services-categories">
+            <button class="category-btn active" data-category="all">All Services</button>
+            <button class="category-btn" data-category="protection">Protection</button>
+            <button class="category-btn" data-category="cosmetic">Cosmetic</button>
+            <button class="category-btn" data-category="performance">Performance</button>
+        </div>
+
+        <div class="services-grid">
+            <!-- Paint Protection Film -->
+            <div class="service-card" data-category="protection">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1626721105368-a5b75b94ea50?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Paint Protection Film">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Paint Protection Film</h3>
+                    <p>Protect your vehicle's paint from scratches, stone chips, bug splatters, and environmental contaminants with our premium transparent film.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Self-healing technology</li>
+                        <li><i class="fas fa-check"></i> 10-year warranty</li>
+                        <li><i class="fas fa-check"></i> UV protection</li>
+                        <li><i class="fas fa-check"></i> Maintains vehicle value</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $899</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vinyl Wrap & Custom -->
+            <div class="service-card" data-category="cosmetic">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1551524164-6ca5e3aa1c14?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Vinyl Wrap">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Vinyl Wrap & Custom</h3>
+                    <p>Completely transform your vehicle's appearance with our high-quality vinyl wraps. Choose from hundreds of colors and finishes.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Color change options</li>
+                        <li><i class="fas fa-check"></i> Matte, gloss, satin finishes</li>
+                        <li><i class="fas fa-check"></i> Custom designs available</li>
+                        <li><i class="fas fa-check"></i> 5-year warranty</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $2,499</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Tinting Film -->
+            <div class="service-card" data-category="protection">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1603712618944-35af1db92e56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Window Tinting">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Window Tinting Film</h3>
+                    <p>Enhance privacy, reduce heat, and protect your interior from UV damage with our professional window tinting services.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Heat rejection up to 99%</li>
+                        <li><i class="fas fa-check"></i> UV protection</li>
+                        <li><i class="fas fa-check"></i> Multiple shade options</li>
+                        <li><i class="fas fa-check"></i> Lifetime warranty</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $299</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Washing -->
+            <div class="service-card" data-category="cosmetic">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1565689228866-1d7afc55a55c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Car Washing">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Premium Car Washing</h3>
+                    <p>Professional hand washing that preserves your vehicle's finish and keeps it looking showroom new with our premium products.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Hand wash & dry</li>
+                        <li><i class="fas fa-check"></i> Interior vacuuming</li>
+                        <li><i class="fas fa-check"></i> Window cleaning</li>
+                        <li><i class="fas fa-check"></i> Tire dressing</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $49</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Polish -->
+            <div class="service-card" data-category="cosmetic">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1921&q=80" alt="Car Polish">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Car Polish & Correction</h3>
+                    <p>Restore your vehicle's shine with our expert polishing services that remove imperfections, swirl marks, and enhance gloss.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Paint correction</li>
+                        <li><i class="fas fa-check"></i> Swirl mark removal</li>
+                        <li><i class="fas fa-check"></i> Scratch minimization</li>
+                        <li><i class="fas fa-check"></i> Gloss enhancement</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $199</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ceramic Coating -->
+            <div class="service-card" data-category="protection">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Ceramic Coating">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Ceramic Coating</h3>
+                    <p>Long-lasting protection with ceramic coatings that provide superior gloss, hydrophobic properties, and chemical resistance.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 2-5 year protection</li>
+                        <li><i class="fas fa-check"></i> Hydrophobic effect</li>
+                        <li><i class="fas fa-check"></i> Chemical resistance</li>
+                        <li><i class="fas fa-check"></i> UV protection</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $699</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphene Coating -->
+            <div class="service-card" data-category="protection">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1626721105316-8c6e4e3a52c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Graphene Coating">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Graphene Coating</h3>
+                    <p>Advanced graphene coatings for ultimate protection, durability, heat resistance, and an incredible mirror-like finish.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 7+ year protection</li>
+                        <li><i class="fas fa-check"></i> Extreme durability</li>
+                        <li><i class="fas fa-check"></i> Heat resistant</li>
+                        <li><i class="fas fa-check"></i> Superior gloss</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Starting at $1,199</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painting & Modification -->
+            <div class="service-card" data-category="cosmetic">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="Painting & Modification">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-paint-roller"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Painting & Modification</h3>
+                    <p>Custom painting and modification services to make your vehicle truly unique and personalized to your style.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Custom paint jobs</li>
+                        <li><i class="fas fa-check"></i> Color matching</li>
+                        <li><i class="fas fa-check"></i> Body modifications</li>
+                        <li><i class="fas fa-check"></i> Professional finish</li>
+                    </ul>
+                    <div class="service-actions">
+                        <div class="service-price">Custom Quote</div>
+                        <button class="service-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="section-title">
+            <h2>OUR PROCESS</h2>
+            <p>We follow a meticulous process to ensure your vehicle receives the best care possible</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Consultation</h3>
+                    <p>We discuss your needs and recommend the best services for your vehicle</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Preparation</h3>
+                    <p>Thorough cleaning and preparation of your vehicle's surfaces</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Application</h3>
+                    <p>Precise application of products with attention to detail</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Quality Check</h3>
+                    <p>Rigorous inspection to ensure perfection before delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>READY TO TRANSFORM YOUR VEHICLE?</h2>
+            <p>Book an appointment with our expert detailers and give your car the premium care it deserves</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-button">BOOK APPOINTMENT</a>
+                <a href="gallery.html" class="cta-button secondary">VIEW OUR WORK</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2>AUTO WING</h2>
+            <p>Premium Vehicle Detailing Services</p>
+            <div class="social-links">
+                <a href="https://instagram.com/autowing_official" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/17Mpi5rP7a/"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/@autowingwrappingpro360?si=4Z45UIg6Wl0fiyeR"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="www.autowings.pro">Website</a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 AUTO WING. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                // Change icon based on menu state
+                if (navMenu.classList.contains('active')) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Service category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter service cards
+                    serviceCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Service card booking buttons
+            const serviceBtns = document.querySelectorAll('.service-btn');
+            
+            serviceBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const serviceCard = this.closest('.service-card');
+                    const serviceName = serviceCard.querySelector('h3').textContent;
+                    alert(`Thank you for your interest in our ${serviceName} service! Our team will contact you shortly to schedule your appointment.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

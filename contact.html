@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AUTO WING</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #0d1b2a;
+            --light: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.7));
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(230, 57, 70, 0.5);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Contact Hero Section */
+        .contact-hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding-top: 80px;
+        }
+
+        .contact-hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .contact-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(230, 57, 70, 0.7);
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 2rem;
+            background-color: var(--dark);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background-color: var(--secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            background-color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .info-content p {
+            color: #a8dadc;
+        }
+
+        .business-hours {
+            margin-top: 2rem;
+        }
+
+        .business-hours h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #a8dadc;
+        }
+
+        .hours-list li span:last-child {
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--dark);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23ffffff' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            padding-right: 40px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0 2rem 5rem;
+        }
+
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* Messages */
+        .message {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .success-message {
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+
+        .error-message {
+            background-color: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+
+        /* Service Options Styling */
+        .service-option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .service-option {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .service-option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .service-option.selected {
+            background-color: rgba(230, 57, 70, 0.2);
+            border-color: var(--primary);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .service-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .service-description {
+            color: #a8dadc;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .service-features li {
+            color: #a8dadc;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-features li i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: #a8dadc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: #a8dadc;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                gap: 1rem;
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 1rem;
+                top: 1rem;
+            }
+
+            .contact-hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>AUTO <span>WING</span></h1>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h2>GET IN TOUCH</h2>
+            <p>We're here to answer any questions and provide the best service for your vehicle</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Our Location</h4>
+                        <p>Lal Banglow Kanpur<br>Shiv Katra, Kanpur UttarPradesh-208007</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Phone Number</h4>
+                        <p>+91 7523954869</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Email Address</h4>
+                        <p>info@autowing.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Business Hours</h4>
+                        <p>Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="business-hours">
+                    <h4>Detailed Hours</h4>
+                    <ul class="hours-list">
+                        <li><span>Monday</span><span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Tuesday</span><span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Wednesday</span><span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Thursday</span><span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Friday</span><span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Saturday</span><span>9:00 AM - 4:00 PM</span></li>
+                        <li><span>Sunday</span><span>Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <div id="formMessage"></div>
+                
+                <form id="contactForm" action="submit_contact.php" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service" class="form-control">
+                            <option value="">Select a service</option>
+                            <option value="Paint Protection Film">Paint Protection Film - Starting at ₹900</option>
+                            <option value="Vinyl Wrap & Custom">Vinyl Wrap & Custom - Starting at ₹2,000</option>
+                            <option value="Window Tinting Film">Window Tinting Film - Starting at ₹299</option>
+                            <option value="Premium Car Washing">Premium Car Washing - Starting at ₹50</option>
+                            <option value="Car Polish & Correction">Car Polish & Correction - Starting at ₹200</option>
+                            <option value="Ceramic Coating">Ceramic Coating - Starting at ₹699</option>
+                            <option value="Graphene Coating">Graphene Coating - Starting at ₹2,000</option>
+                            <option value="Painting & Modification">Painting & Modification - Custom Quote</option>
+                            <option value="Multiple Services">Multiple Services / Package Deal</option>
+                            <option value="Not Sure / Consultation">Not Sure - Need Consultation</option>
+                        </select>
+                    </div>
+
+                    <!-- Service Options Section -->
+                    <div class="form-group service-option-group">
+                        <label>Or Select Specific Services:</label>
+                        
+                        <div class="service-option" data-service="Paint Protection Film" data-price="899">
+                            <div class="service-header">
+                                <div class="service-name">Paint Protection Film</div>
+                                <div class="service-price"> ₹900</div>
+                            </div>
+                            <div class="service-description">Premium transparent film protection</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Self-healing technology</li>
+                                <li><i class="fas fa-check"></i> 10-year warranty</li>
+                                <li><i class="fas fa-check"></i> UV protection</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Vinyl Wrap & Custom" data-price="2499">
+                            <div class="service-header">
+                                <div class="service-name">Vinyl Wrap & Custom</div>
+                                <div class="service-price"> ₹3,000</div>
+                            </div>
+                            <div class="service-description">Complete vehicle transformation</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Color change options</li>
+                                <li><i class="fas fa-check"></i> Multiple finishes available</li>
+                                <li><i class="fas fa-check"></i> 5-year warranty</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Window Tinting Film" data-price="299">
+                            <div class="service-header">
+                                <div class="service-name">Window Tinting Film</div>
+                                <div class="service-price"> ₹300</div>
+                            </div>
+                            <div class="service-description">Professional window tinting</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Heat rejection up to 99%</li>
+                                <li><i class="fas fa-check"></i> UV protection</li>
+                                <li><i class="fas fa-check"></i> Lifetime warranty</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Premium Car Washing" data-price="49">
+                            <div class="service-header">
+                                <div class="service-name">Premium Car Washing</div>
+                                <div class="service-price"> ₹50</div>
+                            </div>
+                            <div class="service-description">Professional hand washing service</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Hand wash & dry</li>
+                                <li><i class="fas fa-check"></i> Interior vacuuming</li>
+                                <li><i class="fas fa-check"></i> Tire dressing</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Car Polish & Correction" data-price="199">
+                            <div class="service-header">
+                                <div class="service-name">Car Polish & Correction</div>
+                                <div class="service-price"> ₹200</div>
+                            </div>
+                            <div class="service-description">Paint correction and enhancement</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Swirl mark removal</li>
+                                <li><i class="fas fa-check"></i> Scratch minimization</li>
+                                <li><i class="fas fa-check"></i> Gloss enhancement</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Ceramic Coating" data-price="699">
+                            <div class="service-header">
+                                <div class="service-name">Ceramic Coating</div>
+                                <div class="service-price"> ₹700</div>
+                            </div>
+                            <div class="service-description">Long-lasting protection</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> 2-5 year protection</li>
+                                <li><i class="fas fa-check"></i> Hydrophobic effect</li>
+                                <li><i class="fas fa-check"></i> Chemical resistance</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Graphene Coating" data-price="1199">
+                            <div class="service-header">
+                                <div class="service-name">Graphene Coating</div>
+                                <div class="service-price"> ₹2,000</div>
+                            </div>
+                            <div class="service-description">Advanced protection technology</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> 7+ year protection</li>
+                                <li><i class="fas fa-check"></i> Extreme durability</li>
+                                <li><i class="fas fa-check"></i> Heat resistant</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-option" data-service="Painting & Modification" data-price="custom">
+                            <div class="service-header">
+                                <div class="service-name">Painting & Modification</div>
+                                <div class="service-price">Custom Quote</div>
+                            </div>
+                            <div class="service-description">Custom paint and body work</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Custom paint jobs</li>
+                                <li><i class="fas fa-check"></i> Color matching</li>
+                                <li><i class="fas fa-check"></i> Body modifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="submitText">Send Message</span>
+                        <div id="submitSpinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Sending...
+                        </div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.9503398796587!2d-73.99879968459418!3d40.71911797933007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a27e2f24131%3A0x64ffc98d24069f02!2sBrooklyn%20Bridge!5e0!3m2!1sen!2sus!4v1629990000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2>AUTO WING</h2>
+            <p>Premium Vehicle Detailing Services</p>
+            <div class="social-links">
+                <a href="https://instagram.com/autowing_official" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/17Mpi5rP7a/"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/@autowingwrappingpro360?si=DDr-iebb-FUttia2"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="www.autowings.pro">Website</a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 AUTO WING. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                // Change icon based on menu state
+                if (navMenu.classList.contains('active')) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Service option selection
+            const serviceOptions = document.querySelectorAll('.service-option');
+            const serviceSelect = document.getElementById('service');
+            
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Update the dropdown
+                    const serviceName = this.getAttribute('data-service');
+                    const servicePrice = this.getAttribute('data-price');
+                    
+                    // Find and select the corresponding option in the dropdown
+                    for (let i = 0; i < serviceSelect.options.length; i++) {
+                        if (serviceSelect.options[i].value === serviceName) {
+                            serviceSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                });
+            });
+            
+            // Update service options when dropdown changes
+            serviceSelect.addEventListener('change', function() {
+                const selectedValue = this.value;
+                
+                // Remove selected class from all options
+                serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to corresponding option
+                if (selectedValue) {
+                    const correspondingOption = document.querySelector(`.service-option[data-service="${selectedValue}"]`);
+                    if (correspondingOption) {
+                        correspondingOption.classList.add('selected');
+                    }
+                }
+            });
+            
+            // Contact form handling
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            const formMessage = document.getElementById('formMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (validateForm()) {
+                    // Show loading state
+                    submitText.style.display = 'none';
+                    submitSpinner.style.display = 'block';
+                    submitBtn.disabled = true;
+                    
+                    // Submit form via AJAX
+                    submitForm();
+                }
+            });
+            
+            function validateForm() {
+                let isValid = true;
+                const name = document.getElementById('name');
+                const email = document.getElementById('email');
+                const message = document.getElementById('message');
+                
+                // Clear previous errors
+                document.getElementById('nameError').textContent = '';
+                document.getElementById('emailError').textContent = '';
+                document.getElementById('messageError').textContent = '';
+                
+                // Validate name
+                if (name.value.trim() === '') {
+                    document.getElementById('nameError').textContent = 'Name is required';
+                    isValid = false;
+                }
+                
+                // Validate email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.value.trim() === '') {
+                    document.getElementById('emailError').textContent = 'Email is required';
+                    isValid = false;
+                } else if (!emailRegex.test(email.value)) {
+                    document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                    isValid = false;
+                }
+                
+                // Validate message
+                if (message.value.trim() === '') {
+                    document.getElementById('messageError').textContent = 'Message is required';
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            function submitForm() {
+                const formData = new FormData(contactForm);
+                
+                fetch('submit_contact.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Reset loading state
+                    submitText.style.display = 'block';
+                    submitSpinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    // Show message
+                    if (data.success) {
+                        formMessage.innerHTML = `<div class="success-message">${data.message}</div>`;
+                        contactForm.reset();
+                        // Clear selected service options
+                        serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                    } else {
+                        formMessage.innerHTML = `<div class="error-message">${data.message}</div>`;
+                    }
+                    
+                    // Scroll to message
+                    formMessage.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        formMessage.innerHTML = '';
+                    }, 5000);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Reset loading state
+                    submitText.style.display = 'block';
+                    submitSpinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    formMessage.innerHTML = `<div class="error-message">An error occurred. Please try again.</div>`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
